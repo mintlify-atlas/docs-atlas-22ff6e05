@@ -1,0 +1,79 @@
+{
+  "projectType": "saas",
+  "projectName": "PCPartsPicker",
+  "projectDescription": "Interactive PC builder platform with automatic compatibility checking, regional pricing, and expert-curated build templates.",
+  "theme": "almond",
+  "primaryColor": "#3b82f6",
+  "lightColor": "#60a5fa",
+  "darkColor": "#2563eb",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "quickstart"]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/compatibility-checking",
+              "features/component-database",
+              "features/regional-pricing",
+              "features/build-templates",
+              "features/sharing"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/building-your-pc",
+              "guides/understanding-components",
+              "guides/budget-planning",
+              "guides/compatibility-rules"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Resources",
+        "groups": [
+          {
+            "group": "Templates",
+            "pages": [
+              "templates/budget-build",
+              "templates/gaming-build",
+              "templates/excellent-build",
+              "templates/enthusiast-build"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/supported-regions",
+              "reference/component-categories",
+              "reference/faq"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Automatic component compatibility verification",
+    "Comprehensive PC parts database",
+    "Regional pricing for US and India",
+    "Expert-curated build templates",
+    "PDF export and social sharing",
+    "Real-time cost calculation"
+  ],
+  "publicApiSurface": [
+    "Component selection interface",
+    "Compatibility checker",
+    "Build templates (Budget, Gaming, Excellent, Enthusiast)",
+    "Regional pricing engine",
+    "PDF export functionality",
+    "Social media sharing"
+  ]
+}
