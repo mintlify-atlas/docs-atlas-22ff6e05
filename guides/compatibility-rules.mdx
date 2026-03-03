@@ -1,0 +1,631 @@
+---
+title: 'Compatibility rules'
+description: 'Understand the automatic compatibility checks PCPartsPicker performs to ensure your components work together'
+keywords: ['pc compatibility', 'component compatibility', 'build validation']
+icon: 'shield-check'
+---
+
+PCPartsPicker's automatic compatibility checking is one of its most valuable features, preventing costly mistakes by validating component relationships as you build. Understanding these checks helps you make informed decisions and troubleshoot any compatibility warnings.
+
+## How compatibility checking works
+
+<Info>
+  Compatibility validation runs continuously as you select components. If a compatibility issue is detected, you'll see an immediate warning before proceeding.
+</Info>
+
+The platform cross-references component specifications across multiple dimensions:
+
+- Physical dimensions and clearances
+- Electrical requirements and power delivery
+- Interface standards and protocols
+- Socket and connector types
+- Supported feature sets
+
+## Core compatibility rules
+
+These fundamental checks ensure your system will function properly.
+
+<AccordionGroup>
+  <Accordion title="CPU and motherboard compatibility" icon="microchip">
+    The most critical compatibility relationship in any build.
+    
+    ### Socket type matching
+    
+    <Warning>
+      CPUs and motherboards must have matching socket types. A CPU with the wrong socket will physically not fit in the motherboard.
+    </Warning>
+    
+    **Intel sockets**:
+    - LGA 1700: 12th gen (Alder Lake), 13th gen (Raptor Lake), 14th gen
+    - LGA 1200: 10th gen (Comet Lake), 11th gen (Rocket Lake)
+    - LGA 1151: 8th gen (Coffee Lake), 9th gen
+    
+    **AMD sockets**:
+    - AM5: Ryzen 7000 series, Ryzen 8000 series (APUs), Ryzen 9000 series
+    - AM4: Ryzen 1000-5000 series (legacy, still widely used)
+    
+    ### Examples from PCPartsPicker templates
+    
+    | CPU | Socket | Compatible Motherboard Chipset |
+    |-----|--------|--------------------------------|
+    | Intel i5-12400F | LGA 1700 | B660, H610, Z690, B760, Z790 |
+    | AMD Ryzen 5 8500G | AM5 | A620, B650, X670 |
+    | AMD Ryzen 7 9700X | AM5 | A620, B650, X670, B850, X870 |
+    | Intel i9-13900K | LGA 1700 | Z690, Z790 (Z series for overclocking) |
+    
+    ### Chipset feature differences
+    
+    Even with matching sockets, chipset choice matters:
+    
+    **Intel**:
+    - **Z-series** (Z690, Z790): Overclocking support, most PCIe lanes, premium features
+    - **B-series** (B660, B760): Good feature set, no overclocking (K-series CPUs can still boost)
+    - **H-series** (H610, H670): Budget option, fewer features
+    
+    **AMD**:
+    - **X-series** (X670, X870): Maximum features, PCIe 5.0, best VRM
+    - **B-series** (B650, B850): Balanced features and price, overclocking supported
+    - **A-series** (A620): Entry-level, limited overclocking
+    
+    ### BIOS compatibility
+    
+    <Note>
+      Newer CPUs may require motherboard BIOS updates. For example, Ryzen 9000 series CPUs need updated BIOS on X670/B650 boards. Look for "BIOS flashback" feature for updating without a CPU installed.
+    </Note>
+    
+    ### What PCPartsPicker checks
+    
+    <Check>
+      - Socket type matches between CPU and motherboard
+      - Chipset supports the CPU generation
+      - Power delivery (VRM) is adequate for CPU TDP
+      - BIOS version supports CPU (warns if update may be needed)
+    </Check>
+  </Accordion>
+
+  <Accordion title="RAM and motherboard compatibility" icon="memory">
+    Memory must match motherboard specifications for speed, type, and capacity.
+    
+    ### Memory type (DDR generation)
+    
+    <Warning>
+      DDR4 and DDR5 are physically different and not interchangeable. Your motherboard supports only one type.
+    </Warning>
+    
+    **DDR4**:
+    - Used by: Intel 10th-11th gen, AMD Ryzen 1000-5000 series
+    - Speeds: Typically 2666-3600 MT/s
+    - Lower cost, mature technology
+    
+    **DDR5**:
+    - Used by: Intel 12th gen+, AMD Ryzen 7000+ series
+    - Speeds: Typically 4800-6400 MT/s
+    - Higher performance, more expensive
+    
+    ### Memory speed support
+    
+    Motherboards specify maximum supported RAM speeds:
+    - Listed as "DDR4-3200" or "DDR5-6400"
+    - Higher-speed RAM will work but run at motherboard's maximum
+    - AMD platforms particularly benefit from faster RAM
+    
+    Example: If your motherboard supports DDR5-5600 and you install DDR5-6000 RAM, it will run at 5600 MT/s unless overclocked via XMP/EXPO.
+    
+    ### Capacity limits
+    
+    Motherboards have maximum RAM capacity:
+    - **2 DIMM slots**: Typically 64GB maximum (2x32GB)
+    - **4 DIMM slots**: Typically 128GB maximum (4x32GB)
+    
+    <Info>
+      PCPartsPicker filters RAM options to show only compatible capacity configurations for your motherboard.
+    </Info>
+    
+    ### Dual-channel operation
+    
+    For optimal performance, use matched pairs:
+    - **Better**: 2x8GB (16GB dual-channel)
+    - **Worse**: 1x16GB (16GB single-channel)
+    
+    Dual-channel provides measurably better performance, especially in gaming and with integrated graphics.
+    
+    ### What PCPartsPicker checks
+    
+    <Check>
+      - RAM type (DDR4/DDR5) matches motherboard
+      - Total capacity doesn't exceed motherboard maximum
+      - Number of sticks doesn't exceed available slots
+      - Speed is within motherboard's supported range
+    </Check>
+  </Accordion>
+
+  <Accordion title="Graphics card and case clearance" icon="ruler">
+    GPUs must physically fit inside your case with adequate clearance.
+    
+    ### Length restrictions
+    
+    Cases specify maximum GPU length:
+    - **Compact cases**: 250-300mm
+    - **Mid-tower cases**: 300-380mm
+    - **Full-tower cases**: 400mm+
+    
+    Modern high-end GPUs can be quite long:
+    - Mid-range cards: 240-290mm
+    - High-end cards: 300-340mm
+    - Flagship cards (RTX 4090): 330-360mm
+    
+    <Warning>
+      Graphics cards extending beyond case limits will not fit, or may interfere with drive bays and cable management.
+    </Warning>
+    
+    ### Height and slot width
+    
+    Modern GPUs are also getting taller and thicker:
+    - **Slot width**: Most cards are 2-3 slots thick (blocks adjacent PCIe slots)
+    - **Height**: Ensure case side panel can close
+    
+    ### PCIe slot compatibility
+    
+    All modern GPUs use PCIe x16 slots:
+    - **PCIe generation backward compatible**: Gen 5 GPU works in Gen 3 slot
+    - Current GPUs use PCIe 4.0, newest use 5.0
+    - Bandwidth rarely bottlenecks gaming performance
+    
+    ### What PCPartsPicker checks
+    
+    <Check>
+      - GPU length doesn't exceed case maximum
+      - Case has required PCIe slot access
+      - Adequate space for cooling and airflow
+    </Check>
+  </Accordion>
+
+  <Accordion title="Power supply wattage and connectors" icon="plug">
+    Your PSU must provide sufficient total power and correct connectors.
+    
+    ### Total wattage calculation
+    
+    <Info>
+      PCPartsPicker calculates estimated power consumption based on your selected components, then recommends minimum PSU wattage with appropriate overhead.
+    </Info>
+    
+    **Component power examples**:
+    
+    | Component | Power Draw |
+    |-----------|------------|
+    | Intel i5-12400F | 65-117W |
+    | AMD Ryzen 7 9700X | 105-140W |
+    | Intel i9-13900K | 125-253W |
+    | Entry GPU (GTX 1650) | 75W |
+    | Mid-range GPU (RX 6700 XT) | 230W |
+    | High-end GPU (RTX 4080) | 320W |
+    | Flagship GPU (RTX 4090) | 450W |
+    | Motherboard, RAM, Storage | ~50-100W combined |
+    
+    ### Real-world wattage examples
+    
+    **Budget Build** (i5-12400F + GTX 1650):
+    - CPU: 117W max
+    - GPU: 75W
+    - Other: 75W
+    - Total: ~267W
+    - **Recommended PSU**: 450-550W (includes overhead)
+    
+    **Enthusiast Build** (i9-13900K + RTX 4090):
+    - CPU: 253W max
+    - GPU: 450W
+    - Other: 100W
+    - Total: ~803W
+    - **Recommended PSU**: 1000W+ (includes overhead for efficiency and transient spikes)
+    
+    ### Power connectors
+    
+    <Warning>
+      Verify your PSU has the correct number and type of connectors for your GPU.
+    </Warning>
+    
+    **GPU power connectors**:
+    - **6-pin PCIe**: Up to 75W (entry cards)
+    - **8-pin PCIe**: Up to 150W (mid-range)
+    - **Multiple 8-pin**: High-end cards need 2-3x 8-pin
+    - **12VHPWR (12+4 pin)**: Newest standard for RTX 4000 series
+    
+    **Other required connectors**:
+    - 24-pin ATX main power (motherboard)
+    - 8-pin EPS12V (CPU power)
+    - SATA power (drives)
+    - Molex (older drives, fans)
+    
+    ### Efficiency and overhead
+    
+    <Tip>
+      PSUs operate most efficiently at 50-80% load. A 750W PSU running a 500W system is more efficient than a 600W PSU running the same system at 83% load.
+    </Tip>
+    
+    80 PLUS ratings ensure minimum efficiency:
+    - **Bronze**: 82-85% efficient
+    - **Gold**: 87-90% efficient
+    - **Platinum**: 89-92% efficient
+    
+    ### What PCPartsPicker checks
+    
+    <Check>
+      - Total wattage exceeds estimated system draw plus overhead
+      - PSU has required GPU power connectors
+      - Connector types match component requirements
+      - Warns if system is close to PSU capacity limit
+    </Check>
+  </Accordion>
+
+  <Accordion title="CPU cooler clearance and TDP" icon="fan">
+    CPU coolers must physically fit and provide adequate cooling capacity.
+    
+    ### Height clearance
+    
+    Cases specify maximum CPU cooler height:
+    - **Small form factor**: 60-90mm
+    - **Compact ATX**: 155-165mm
+    - **Mid-tower**: 165-180mm
+    - **Full-tower**: 180mm+
+    
+    Popular air cooler heights:
+    - Stock coolers: 40-70mm (always fit)
+    - Low-profile: 90-130mm
+    - Tower coolers: 140-165mm
+    - Large tower coolers: 165-170mm
+    
+    <Warning>
+      Oversized CPU coolers that exceed case height limits will prevent the side panel from closing.
+    </Warning>
+    
+    ### TDP rating match
+    
+    Coolers specify maximum TDP they can handle:
+    
+    | CPU | TDP | Cooler Requirement |
+    |-----|-----|--------------------|
+    | i5-12400F | 65W | Stock cooler adequate |
+    | Ryzen 5 8500G | 65W | Stock or basic air cooler |
+    | Ryzen 7 9700X | 105W | Quality air cooler or 240mm AIO |
+    | i9-13900K | 253W | High-end air or 360mm AIO minimum |
+    
+    <Note>
+      Higher TDP CPUs featured in the Excellent and Enthusiast builds require appropriately sized cooling solutions. Budget coolers will cause thermal throttling under load.
+    </Note>
+    
+    ### Socket compatibility
+    
+    Coolers must support your CPU socket:
+    - Most modern coolers include mounting hardware for multiple sockets
+    - Verify "LGA 1700" or "AM5" support for newest platforms
+    - Older coolers may need bracket updates
+    
+    ### RAM clearance
+    
+    Large air coolers may overhang RAM slots:
+    - Check cooler specs for RAM clearance height
+    - Low-profile RAM (under 40mm) avoids conflicts
+    - AIO liquid coolers eliminate this concern
+    
+    ### What PCPartsPicker checks
+    
+    <Check>
+      - Cooler height doesn't exceed case maximum
+      - Cooler TDP rating matches or exceeds CPU requirements
+      - Mounting hardware supports CPU socket
+      - Warns about potential RAM clearance issues
+    </Check>
+  </Accordion>
+
+  <Accordion title="Motherboard and case form factor" icon="grid">
+    Cases support specific motherboard sizes.
+    
+    ### Form factor hierarchy
+    
+    **Motherboard sizes** (largest to smallest):
+    1. **ATX**: 305mm x 244mm (standard full-size)
+    2. **Micro-ATX**: 244mm x 244mm (smaller, fewer slots)
+    3. **Mini-ITX**: 170mm x 170mm (compact builds)
+    
+    **Case compatibility**:
+    - Full-tower: ATX, Micro-ATX, Mini-ITX
+    - Mid-tower: ATX, Micro-ATX, Mini-ITX
+    - Micro-ATX case: Micro-ATX, Mini-ITX only
+    - Mini-ITX case: Mini-ITX only
+    
+    <Info>
+      Larger cases can accommodate smaller motherboards, but smaller cases cannot fit larger boards.
+    </Info>
+    
+    ### Choosing form factor
+    
+    **ATX (full-size)**:
+    - Most PCIe slots (GPU + expansion cards)
+    - More RAM slots (typically 4)
+    - Better VRM cooling due to more space
+    - Easier cable management
+    
+    **Micro-ATX**:
+    - Smaller footprint
+    - Fewer expansion slots (2-3 PCIe)
+    - Still 4 RAM slots typically
+    - More affordable
+    
+    **Mini-ITX**:
+    - Very compact builds
+    - Single PCIe slot (GPU only)
+    - 2 RAM slots (32GB max typically)
+    - Requires careful component selection
+    
+    ### Standoff and mounting
+    
+    Cases include standoffs matching motherboard mounting holes:
+    - Using wrong standoffs can cause shorts
+    - PCPartsPicker ensures mounting pattern compatibility
+    
+    ### What PCPartsPicker checks
+    
+    <Check>
+      - Case form factor supports motherboard size
+      - Mounting holes align properly
+      - I/O shield cutout accommodates motherboard
+      - Adequate space for all motherboard features
+    </Check>
+  </Accordion>
+
+  <Accordion title="Storage interface compatibility" icon="hard-drive">
+    Storage devices must match available motherboard connections.
+    
+    ### M.2 NVMe drives
+    
+    Modern motherboards include M.2 slots for NVMe SSDs:
+    - **M.2 slot count**: 1-4 slots depending on board
+    - **Key type**: M-key (common) or B+M key
+    - **Length**: 2280 (80mm) most common, some support 22110 (110mm)
+    - **PCIe generation**: Gen 3 (3500 MB/s), Gen 4 (7000 MB/s), Gen 5 (14000 MB/s)
+    
+    <Note>
+      PCPartsPicker templates recommend NVMe drives for fast boot times and application loading. All featured motherboards support at least one M.2 NVMe slot.
+    </Note>
+    
+    ### SATA drives
+    
+    Traditional SATA connection for SSDs and HDDs:
+    - **SATA ports**: 4-6 ports on most motherboards
+    - **Speed**: SATA III 6Gb/s (550 MB/s max)
+    - **Cables required**: Data cable (SATA) and power cable from PSU
+    
+    ### Drive bay availability
+    
+    Cases include bays for mounting drives:
+    - **2.5" bays**: For SATA SSDs
+    - **3.5" bays**: For HDDs (most also fit 2.5" drives)
+    - Modern cases often have limited bays, favoring M.2 drives
+    
+    ### What PCPartsPicker checks
+    
+    <Check>
+      - Motherboard has available M.2 slots for NVMe drives
+      - Sufficient SATA ports for SATA drives
+      - Case has adequate drive bays for selected drives
+      - M.2 slot supports drive's PCIe generation
+    </Check>
+  </Accordion>
+</AccordionGroup>
+
+## Common compatibility scenarios
+
+Real-world situations and how PCPartsPicker handles them.
+
+### Scenario 1: Adding GPU to Gaming Build later
+
+<Steps>
+  <Step title="Initial build with Ryzen 5 8500G">
+    Start with integrated graphics:
+    - CPU: Ryzen 5 8500G (has integrated GPU)
+    - PSU: 650W (sized for future GPU)
+    - Case: Mid-tower with 320mm GPU clearance
+  </Step>
+  
+  <Step title="Planning GPU addition">
+    Later decide to add dedicated GPU:
+    - Target: RX 6700 XT (230W TDP, 267mm length)
+    - Check compatibility in PCPartsPicker
+  </Step>
+  
+  <Step title="Compatibility validation">
+    <Check>
+      PCPartsPicker confirms:
+      - 650W PSU sufficient (CPU 65W + GPU 230W + overhead = ~400W)
+      - GPU length 267mm fits in case (320mm clearance)
+      - PSU has required 8-pin + 6-pin GPU power connectors
+      - PCIe x16 slot available on motherboard
+    </Check>
+  </Step>
+</Steps>
+
+### Scenario 2: Upgrading cooling for Enthusiast Build
+
+<Steps>
+  <Step title="High-TDP CPU requires premium cooling">
+    Intel i9-13900K specifications:
+    - TDP: 125W base, 253W turbo
+    - Stock cooler not included
+    - High heat output under load
+  </Step>
+  
+  <Step title="Cooling options">
+    Consider options:
+    - **Large air cooler**: 180W TDP rating, 165mm height
+    - **360mm AIO**: 300W+ cooling capacity
+  </Step>
+  
+  <Step title="Compatibility check">
+    <Warning>
+      PCPartsPicker warns: Case maximum CPU cooler height is 160mm, the 165mm air cooler exceeds this limit.
+    </Warning>
+    
+    Resolution: Choose 360mm AIO liquid cooler instead, which mounts to case radiator bracket.
+  </Step>
+</Steps>
+
+### Scenario 3: Budget Build RAM upgrade
+
+<Steps>
+  <Step title="Starting configuration">
+    Budget Build begins with:
+    - Motherboard: B660 with 4 RAM slots, DDR4
+    - RAM: 1x8GB DDR4-3200
+  </Step>
+  
+  <Step title="Planning upgrade to 16GB">
+    Two options:
+    - Add another 1x8GB DDR4-3200 (dual-channel)
+    - Replace with 2x8GB kit
+  </Step>
+  
+  <Step title="Compatibility validation">
+    <Check>
+      PCPartsPicker confirms both options work:
+      - Motherboard supports DDR4-3200 speed
+      - 16GB within motherboard 128GB maximum
+      - 2 sticks leave 2 slots open for future expansion
+    </Check>
+    
+    Recommendation: Adding matching stick achieves dual-channel at lower cost.
+  </Step>
+</Steps>
+
+## Interpreting compatibility warnings
+
+When PCPartsPicker displays a warning, understand what it means and how to resolve it.
+
+<AccordionGroup>
+  <Accordion title="Warning: BIOS update may be required">
+    **Meaning**: Your motherboard's current BIOS version may not support your CPU out of box.
+    
+    **When this occurs**:
+    - Newest CPUs on previous-generation motherboards
+    - Example: Ryzen 9700X (9000 series) on B650 board designed for 7000 series
+    
+    **Resolution**:
+    - Look for "BIOS flashback" feature on motherboard
+    - Allows BIOS update without CPU installed
+    - Or use older compatible CPU to update BIOS first
+    - Or purchase motherboard with updated BIOS ("Ryzen 9000 Ready" label)
+    
+    <Tip>
+      PCPartsPicker templates use CPU/motherboard combinations that avoid this issue when possible.
+    </Tip>
+  </Accordion>
+  
+  <Accordion title="Warning: Clearance concern">
+    **Meaning**: Physical space may be tight for selected components.
+    
+    **Common scenarios**:
+    - GPU length close to case maximum
+    - CPU cooler height near case limit
+    - RAM with tall heatsinks under large air cooler
+    
+    **Resolution**:
+    - Check manufacturer specs for exact measurements
+    - Look for user builds with same components
+    - Consider alternative components with more clearance margin
+    - Contact case manufacturer for detailed clearance specs
+  </Accordion>
+  
+  <Accordion title="Warning: Estimated wattage high">
+    **Meaning**: Your power supply has minimal overhead for your components.
+    
+    **When this occurs**:
+    - High-end CPU + GPU combination
+    - PSU wattage under 150W above estimated consumption
+    
+    **Why it matters**:
+    - PSUs less efficient at near-maximum load
+    - No headroom for power spikes
+    - No capacity for future upgrades
+    
+    **Resolution**:
+    - Increase to next PSU wattage tier
+    - Example: 750W → 850W for peace of mind
+  </Accordion>
+  
+  <Accordion title="Warning: Component may not fit">
+    **Meaning**: Hard incompatibility detected.
+    
+    **Common causes**:
+    - Wrong CPU socket for motherboard
+    - DDR4 RAM selected with DDR5 motherboard
+    - GPU longer than case maximum
+    - Motherboard too large for case
+    
+    **Resolution**:
+    <Warning>
+      Do not proceed with incompatible components. Select alternative parts that meet compatibility requirements.
+    </Warning>
+  </Accordion>
+</AccordionGroup>
+
+## Best practices for compatibility
+
+Follow these guidelines to avoid issues:
+
+<CardGroup cols={2}>
+  <Card title="Use templates as foundation" icon="layer-group">
+    PCPartsPicker's four templates are pre-validated for compatibility. Customize from a template rather than starting completely from scratch.
+  </Card>
+  
+  <Card title="Verify after each change" icon="check-double">
+    Review compatibility status after adding each component. Addressing issues immediately is easier than fixing multiple problems later.
+  </Card>
+  
+  <Card title="Leave headroom" icon="gauge-high">
+    Don't cut margins too tight:
+    - PSU: 20-30% overhead
+    - GPU length: 20mm clearance
+    - Cooler height: 10mm clearance
+  </Card>
+  
+  <Card title="Check manufacturer specs" icon="file-lines">
+    When uncertain, verify exact specifications on manufacturer websites. PCPartsPicker's database is comprehensive but manufacturers have the final word.
+  </Card>
+</CardGroup>
+
+## Regional compatibility considerations
+
+<Info>
+  PCPartsPicker currently supports United States and India regions. Component availability and model numbers may vary by region.
+</Info>
+
+### Region-specific factors
+
+- **Voltage standards**: PSUs are typically universal (100-240V) but verify
+- **Model variations**: Same GPU model may have region-specific variants
+- **Availability**: Some components may be exclusive to certain markets
+- **Warranty**: Warranty terms vary by region and retailer
+
+PCPartsPicker's compatibility checking accounts for regional component variations automatically.
+
+## When compatibility checks aren't enough
+
+Some factors require additional research:
+
+- **Noise levels**: Compatibility doesn't measure acoustics
+- **Aesthetics**: Color coordination and RGB synchronization
+- **BIOS features**: Advanced overclocking or tuning options
+- **Future upgrade path**: Ensure expansion room for later additions
+- **Cable lengths**: PSU cable length for large cases
+
+Research user reviews and builds for insights beyond compatibility.
+
+## Related guides
+
+<CardGroup cols={2}>
+  <Card title="Building your PC" icon="wrench" href="/guides/building-your-pc">
+    Step-by-step guide using compatibility checking throughout the build process
+  </Card>
+  <Card title="Understanding components" icon="microchip" href="/guides/understanding-components">
+    Learn about component specifications that affect compatibility
+  </Card>
+</CardGroup>
